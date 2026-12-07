@@ -10,6 +10,12 @@ This is the source code for our paper: **Accelerating Federated Learning for IoT
 
 This work will be published by IEEE Access, and the paper can be obtained from [here](https://doi.org/10.1109/ACCESS.2021.3063291).
 
+## System Overview
+
+![FL-PQSU system overview](figures/flpqsu-overview.png)
+
+**Figure 1.** The FL-PQSU system overview. The federated learning server (model owner) initializes the task and distributes the global model, the IoT devices (data owners) train and update their local models, and the server then aggregates the local updates to refresh the global model.
+
 ## Required software
 
 - PyTorch
@@ -35,6 +41,9 @@ FL-PQSU/
 │   ├── Quantification.py                 # Stage 2: 8-bit weight quantization
 │   ├── Edge.py                           # Edge device: local training + selective updating
 │   └── Server.py                         # Server: model aggregation and accuracy testing
+├── figures/                              # Figures used in this README
+│   ├── flpqsu-overview.png               # Fig. 1: FL-PQSU system overview
+│   └── training-scenarios.png            # Fig. 2: FL-PQSU training scenarios (SHND / SHD)
 ├── data.rar                              # Datasets (MNIST and CIFAR10)
 └── README.md
 ```
@@ -106,6 +115,17 @@ The server aggregates the quantized models from 3 edge devices by averaging thei
 - **Aggregation**: `averaged_weight = (weight_edge1 + weight_edge2 + weight_edge3) / 3`
 - **Testing**: AlexNet tests on 100 batches of 30 samples; VGG16 tests on 100 batches of 100 samples.
 - **Output**: accuracy, running time, and the re-quantized averaged model.
+
+## Training Scenarios
+
+FL-PQSU can be trained under two settings, depending on whether the FL server initially holds data:
+
+- **(a) SHND** — the FL server initially has **no data**.
+- **(b) SHD** — the FL server initially **has data**.
+
+![Two FL-PQSU training scenarios](figures/training-scenarios.png)
+
+**Figure 2.** The FL-PQSU training process under (a) SHND and (b) SHD.
 
 ## Usage
 
